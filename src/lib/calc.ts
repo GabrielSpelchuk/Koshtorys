@@ -75,7 +75,7 @@ export function sanitizeDecimalInput(raw: string, maxDecimals = 2): string {
 }
 
 export function isWorkActive(work: WorkItem): boolean {
-  return work.name.trim() !== '' || parseDecimal(work.price) > 0 || parseDecimal(work.area) > 0;
+  return work.name.trim() !== '' || parseDecimal(work.price) > 0 || parseDecimal(work.qty) > 0;
 }
 
 export function isMaterialActive(material: MaterialItem): boolean {
@@ -105,7 +105,7 @@ export interface EstimateTotals {
 export function calcEstimate(estimate: Pick<Estimate, 'works' | 'materials'>): EstimateTotals {
   const works = estimate.works.filter(isWorkActive).map((item) => ({
     item,
-    totalCents: lineTotalCents(item.price, item.area),
+    totalCents: lineTotalCents(item.price, item.qty),
   }));
 
   const materials = estimate.materials.filter(isMaterialActive).map((item) => ({

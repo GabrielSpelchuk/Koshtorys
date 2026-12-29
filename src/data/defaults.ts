@@ -1,20 +1,23 @@
-import type { AppData, MaterialTemplate, WorkTemplate } from '../types';
+import type { AppData, MaterialTemplate, WorkTemplate, WorkUnit } from '../types';
 
 export const DEFAULT_NOTES = 'Кошторис дійсний протягом 14 днів.';
 
-const SEED_WORKS: ReadonlyArray<readonly [name: string, price: string]> = [
-  ['Шпаклювання стін', '5'],
-  ['Шпаклювання стель', '6'],
-  ['Ґрунтування стін', '2'],
-  ['Штукатурка стін', '12'],
-  ['Укладання плитки на стіни', '15'],
-  ['Укладання плитки на підлогу', '15'],
-  ['Укладання ламінату', '10'],
-  ['Укладання лінолеуму', '8'],
-  ['Фарбування стін', '4'],
-  ['Фарбування стель', '4'],
-  ['Монтаж натяжної стелі', '12'],
-  ['Демонтаж старих покриттів', '4'],
+const SEED_WORKS: ReadonlyArray<readonly [name: string, price: string, unit: WorkUnit]> = [
+  ['Шпаклювання стін', '5', 'м²'],
+  ['Шпаклювання стель', '6', 'м²'],
+  ['Ґрунтування стін', '2', 'м²'],
+  ['Штукатурка стін', '12', 'м²'],
+  ['Укладання плитки на стіни', '15', 'м²'],
+  ['Укладання плитки на підлогу', '15', 'м²'],
+  ['Укладання ламінату', '10', 'м²'],
+  ['Укладання лінолеуму', '8', 'м²'],
+  ['Фарбування стін', '4', 'м²'],
+  ['Фарбування стель', '4', 'м²'],
+  ['Монтаж натяжної стелі', '12', 'м²'],
+  ['Демонтаж старих покриттів', '4', 'м²'],
+  ['Монтаж плінтуса', '4', 'м.п.'],
+  ['Висвердлювання отворів у стінах', '5', 'шт.'],
+  ['Монтаж розетки або вимикача', '8', 'шт.'],
 ];
 
 const SEED_MATERIALS: ReadonlyArray<MaterialTemplate> = [
@@ -33,10 +36,11 @@ const SEED_MATERIALS: ReadonlyArray<MaterialTemplate> = [
 export function createDefaultData(): AppData {
   // Ідентифікатори стартових шаблонів фіксовані: однакові на кожному пристрої,
   // щоб синхронізація не створювала дублікатів.
-  const workTemplates: WorkTemplate[] = SEED_WORKS.map(([name, price], index) => ({
+  const workTemplates: WorkTemplate[] = SEED_WORKS.map(([name, price, unit], index) => ({
     id: `seed-work-${index + 1}`,
     name,
     price,
+    unit,
   }));
 
   const materialTemplates: MaterialTemplate[] = SEED_MATERIALS.map((template) => ({

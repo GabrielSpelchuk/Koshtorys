@@ -24,12 +24,14 @@ import { formatMoney } from '../lib/format';
 import { newId } from '../lib/id';
 import {
   MATERIAL_UNITS,
+  WORK_UNITS,
   type Estimate,
   type MaterialItem,
   type MaterialTemplate,
   type MaterialUnit,
   type WorkItem,
   type WorkTemplate,
+  type WorkUnit,
 } from '../types';
 
 interface EditorPageProps {
@@ -46,7 +48,7 @@ type PickerKind = 'work' | 'material';
 interface FocusTarget {
   kind: PickerKind;
   id: string;
-  field: 'name' | 'price' | 'area' | 'qty';
+  field: 'name' | 'price' | 'qty';
 }
 
 interface DeleteLineTarget {
@@ -107,7 +109,7 @@ export function EditorPage({
 
   const patchWork = (
     id: string,
-    patch: Partial<Pick<WorkItem, 'name' | 'price' | 'area'>>,
+    patch: Partial<Pick<WorkItem, 'name' | 'price' | 'qty' | 'unit'>>,
   ) => {
     onUpdate((current) => ({
       ...current,
@@ -133,11 +135,12 @@ export function EditorPage({
       id,
       name: template?.name ?? '',
       price: template?.price ?? '',
-      area: '',
+      qty: '',
+      unit: template?.unit ?? 'м²',
     };
     onUpdate((current) => ({ ...current, works: [...current.works, item] }));
     setPicker(null);
-    setFocusTarget({ kind: 'work', id, field: template ? 'area' : 'name' });
+    setFocusTarget({ kind: 'work', id, field: template ? 'qty' : 'name' });
   };
 
   const addMaterial = (template?: MaterialTemplate) => {
@@ -329,7 +332,7 @@ export function EditorPage({
                     <h2>
                       Роботи <span className="count-badge">{workRowsCount}</span>
                     </h2>
-                    <p>Ціна за квадратний метр × площа — сума порахується сама.</p>
+                    <p>Ціна × обсяг в обраній одиниці (м², м.п., шт. тощо) — сума порахується сама.</p>
                   </div>
                 </div>
                 <div className="section-subtotal">
@@ -343,8 +346,9 @@ export function EditorPage({
                   <div className="lines-head lines-head-work" aria-hidden="true">
                     <span>№</span>
                     <span>Назва роботи</span>
-                    <span>Ціна, €/м²</span>
-                    <span>Площа, м²</span>
+                    <span>Ціна, €</span>
+                    <span>Обсяг</span>
+                    <span>Од.</span>
                     <span className="head-sum">Сума</span>
                     <span />
                   </div>
@@ -370,7 +374,7 @@ export function EditorPage({
                       </div>
                       <div className="line-field line-field-price">
                         <label className="line-label" htmlFor={`work-${work.id}-price`}>
-                          Ціна за м²
+                          Ціна за од.
                         </label>
                         <div className="input-affix">
                           <input
@@ -391,30 +395,48 @@ export function EditorPage({
                         </div>
                       </div>
                       <div className="line-field line-field-qty">
-                        <label className="line-label" htmlFor={`work-${work.id}-area`}>
-                          Площа
+                        <label className="line-label" htmlFor={`work-${work.id}-qty`}>
+                          Обсяг
                         </label>
-                        <div className="input-affix">
-                          <input
-                            id={`work-${work.id}-area`}
-                            className="input input-num"
-                            type="text"
-                            inputMode="decimal"
-                            value={work.area}
-                            onChange={(event) =>
-                              patchWork(work.id, {
-                                area: sanitizeDecimalInput(event.target.value, 3),
-                              })
-                            }
-                            placeholder="0"
-                            autoComplete="off"
-                          />
-                          <span className="input-affix-text">м²</span>
-                        </div>
+                        <input
+                          id={`work-${work.id}-qty`}
+                          className="input input-num"
+                          type="text"
+                          inputMode="decimal"
+                          value={work.qty}
+                          onChange={(event) =>
+                            patchWork(work.id, {
+                              qty: sanitizeDecimalInput(event.target.value, 3),
+                            })
+                          }
+                          placeholder="0"
+                          autoComplete="off"
+                        />
+                      </div>
+                      <div className="line-field line-field-unit">
+                        <label className="line-label" htmlFor={`work-${work.id}-unit`}>
+                          Од.
+                        </label>
+                        <select
+                          id={`work-${work.id}-unit`}
+                          className="input select-input"
+                          value={work.unit}
+                          onChange={(event: ChangeEvent<HTMLSelectElement>) =>
+                            patchWork(work.id, {
+                              unit: event.target.value as WorkUnit,
+                            })
+                          }
+                        >
+                          {WORK_UNITS.map((unit) => (
+                            <option key={unit} value={unit}>
+                              {unit}
+                            </option>
+                          ))}
+                        </select>
                       </div>
                       <div className="line-sum">
                         <span className="line-label">Сума</span>
-                        <strong>{formatMoney(lineTotalCents(work.price, work.area))}</strong>
+                        <strong>{formatMoney(lineTotalCents(work.price, work.qty))}</strong>
                       </div>
                       <button
                         type="button"

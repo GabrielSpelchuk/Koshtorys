@@ -1,6 +1,7 @@
 import { createDefaultData, DEFAULT_NOTES } from '../data/defaults';
 import {
   MATERIAL_UNITS,
+  WORK_UNITS,
   type AppData,
   type Estimate,
   type MaterialItem,
@@ -9,6 +10,7 @@ import {
   type Settings,
   type WorkItem,
   type WorkTemplate,
+  type WorkUnit,
 } from '../types';
 import { todayISO } from './format';
 import { newId } from './id';
@@ -35,13 +37,20 @@ function asUnit(value: unknown): MaterialUnit {
   return MATERIAL_UNITS.includes(value as MaterialUnit) ? (value as MaterialUnit) : 'шт.';
 }
 
+function asWorkUnit(value: unknown): WorkUnit {
+  return WORK_UNITS.includes(value as WorkUnit) ? (value as WorkUnit) : 'м²';
+}
+
 function normalizeWork(raw: unknown): WorkItem | null {
   if (!isObject(raw)) return null;
+  // Старі дані (до появи одиниць у роботах) зберігали обсяг у полі `area` у м².
+  const qty = raw.qty !== undefined ? raw.qty : raw.area;
   return {
     id: asId(raw.id),
     name: asString(raw.name),
     price: asString(raw.price),
-    area: asString(raw.area),
+    qty: asString(qty),
+    unit: asWorkUnit(raw.unit),
   };
 }
 
@@ -62,6 +71,7 @@ export function normalizeWorkTemplate(raw: unknown): WorkTemplate | null {
     id: asId(raw.id),
     name: asString(raw.name),
     price: asString(raw.price),
+    unit: asWorkUnit(raw.unit),
   };
 }
 

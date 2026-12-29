@@ -97,9 +97,7 @@ export function TemplatePicker(props: TemplatePickerProps) {
               <span className="picker-item-name">{template.name}</span>
               <span className="picker-item-price">
                 {formatMoney(priceCents(template.price))}
-                <small>
-                  {kind === 'work' ? ' / м²' : ` / ${(template as MaterialTemplate).unit}`}
-                </small>
+                <small> / {template.unit}</small>
               </span>
             </button>
           ))}

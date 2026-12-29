@@ -45,10 +45,7 @@
 }
 
 .lines-head-work,
-.line-work {
-  grid-template-columns: 26px minmax(0, 1fr) 112px 108px 118px 36px;
-}
-
+.line-work,
 .lines-head-material,
 .line-material {
   grid-template-columns: 26px minmax(0, 1fr) 104px 84px 86px 110px 36px;
@@ -121,6 +118,7 @@
   font-size: 12px;
 }
 
+.line-work .line-field-unit .select-input,
 .line-material .line-field-unit .select-input {
   padding-left: 9px;
   padding-right: 22px;
@@ -396,14 +394,7 @@
     padding: 12px;
   }
 
-  .line-work {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas:
-      'name name'
-      'price qty'
-      'sum sum';
-  }
-
+  .line-work,
   .line-material {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 86px;
     grid-template-areas:
@@ -474,6 +465,7 @@
     padding-right: 29px;
   }
 
+  .line-work .line-field-unit .input,
   .line-material .line-field-unit .input {
     padding-left: 8px;
     padding-right: 20px;
@@ -496,6 +488,7 @@
 }
 
 @media (max-width: 360px) {
+  .line-work,
   .line-material {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 76px;
     column-gap: 6px;
@@ -506,6 +499,7 @@
     font-size: 15px;
   }
 
+  .line-work .line-field-unit .input,
   .line-material .line-field-unit .input {
     padding-left: 7px;
     padding-right: 18px;

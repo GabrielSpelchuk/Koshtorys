@@ -45,6 +45,7 @@ import type {
   MaterialUnit,
   Settings,
   WorkTemplate,
+  WorkUnit,
 } from './types';
 
 type MainSection = 'list' | 'directory' | 'settings';
@@ -544,14 +545,17 @@ export default function App() {
     });
   };
 
-  const addWorkTemplate = (name: string, price: string) => {
+  const addWorkTemplate = (name: string, price: string, unit: WorkUnit) => {
     commitLocal((previous) => ({
       ...previous,
-      workTemplates: [{ id: newId(), name, price }, ...previous.workTemplates],
+      workTemplates: [{ id: newId(), name, price, unit }, ...previous.workTemplates],
     }));
   };
 
-  const updateWorkTemplate = (id: string, patch: Partial<Pick<WorkTemplate, 'name' | 'price'>>) => {
+  const updateWorkTemplate = (
+    id: string,
+    patch: Partial<Pick<WorkTemplate, 'name' | 'price' | 'unit'>>,
+  ) => {
     commitLocal((previous) => ({
       ...previous,
       workTemplates: previous.workTemplates.map((template) =>

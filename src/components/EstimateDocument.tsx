@@ -73,11 +73,12 @@ export function EstimateDocument({ estimate, settings }: EstimateDocumentProps) 
                 <th className="doc-c-index">№</th>
                 <th className="doc-c-name">Назва робіт</th>
                 <th className="doc-c-qty">
-                  <span className="th-wide">Площа, м²</span>
-                  <span className="th-short">Площа</span>
+                  <span className="th-wide">Обсяг</span>
+                  <span className="th-short">К-сть</span>
                 </th>
+                <th className="doc-c-unit">Од.</th>
                 <th className="doc-c-price">
-                  <span className="th-wide">Ціна за м², €</span>
+                  <span className="th-wide">Ціна за од., €</span>
                   <span className="th-short">Ціна, €</span>
                 </th>
                 <th className="doc-c-sum">Сума, €</th>
@@ -88,7 +89,8 @@ export function EstimateDocument({ estimate, settings }: EstimateDocumentProps) 
                 <tr key={item.id}>
                   <td className="doc-c-index">{index + 1}</td>
                   <td className="doc-c-name">{item.name.trim() || '—'}</td>
-                  <td className="doc-c-qty">{formatQuantity(item.area)}</td>
+                  <td className="doc-c-qty">{formatQuantity(item.qty)}</td>
+                  <td className="doc-c-unit">{item.unit}</td>
                   <td className="doc-c-price">{formatUnitPrice(item.price)}</td>
                   <td className="doc-c-sum">{formatAmount(totalCents)}</td>
                 </tr>

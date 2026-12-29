@@ -155,7 +155,11 @@
   }
 
   .doc-table-works .doc-c-qty {
-    width: 46px;
+    width: 38px;
+  }
+
+  .doc-table-works .doc-c-unit {
+    width: 33px;
   }
 
   .doc-table-works .doc-c-price {
@@ -343,7 +347,11 @@
   }
 
   .doc-table-works .doc-c-qty {
-    width: 42px;
+    width: 36px;
+  }
+
+  .doc-table-works .doc-c-unit {
+    width: 28px;
   }
 
   .doc-table-works .doc-c-price {

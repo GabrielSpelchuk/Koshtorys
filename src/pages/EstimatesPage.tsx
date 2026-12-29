@@ -99,7 +99,7 @@ export function EstimatesPage({
             <div className="empty-step">
               <span className="empty-step-number">1</span>
               <strong>Додайте роботи</strong>
-              <small>Ціна за м² × площа</small>
+              <small>Ціна × обсяг (м², шт., м.п.)</small>
             </div>
             <div className="empty-step">
               <span className="empty-step-number">2</span>

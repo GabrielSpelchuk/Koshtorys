@@ -10,13 +10,23 @@ import {
 } from '../components/Icons';
 import { Modal } from '../components/Modal';
 import { priceCents, sanitizeDecimalInput } from '../lib/calc';
-import { MATERIAL_UNITS, type MaterialTemplate, type MaterialUnit, type WorkTemplate } from '../types';
+import {
+  MATERIAL_UNITS,
+  WORK_UNITS,
+  type MaterialTemplate,
+  type MaterialUnit,
+  type WorkTemplate,
+  type WorkUnit,
+} from '../types';
 
 interface DirectoryPageProps {
   works: WorkTemplate[];
   materials: MaterialTemplate[];
-  onAddWork: (name: string, price: string) => void;
-  onUpdateWork: (id: string, patch: Partial<Pick<WorkTemplate, 'name' | 'price'>>) => void;
+  onAddWork: (name: string, price: string, unit: WorkUnit) => void;
+  onUpdateWork: (
+    id: string,
+    patch: Partial<Pick<WorkTemplate, 'name' | 'price' | 'unit'>>,
+  ) => void;
   onDeleteWork: (id: string) => void;
   onAddMaterial: (name: string, price: string, unit: MaterialUnit) => void;
   onUpdateMaterial: (
@@ -31,14 +41,16 @@ type TemplateKind = 'work' | 'material';
 interface AddTemplateModalProps {
   kind: TemplateKind;
   onClose: () => void;
-  onSubmit: (data: { name: string; price: string; unit: MaterialUnit }) => void;
+  onSubmit: (data: { name: string; price: string; unit: WorkUnit | MaterialUnit }) => void;
 }
 
 function AddTemplateModal({ kind, onClose, onSubmit }: AddTemplateModalProps) {
   const [name, setName] = useState('');
   const [price, setPrice] = useState('');
-  const [unit, setUnit] = useState<MaterialUnit>('м²');
+  const [unit, setUnit] = useState<WorkUnit | MaterialUnit>('м²');
   const [error, setError] = useState<string | null>(null);
+  const unitOptions: readonly (WorkUnit | MaterialUnit)[] =
+    kind === 'work' ? WORK_UNITS : MATERIAL_UNITS;
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -57,11 +69,7 @@ function AddTemplateModal({ kind, onClose, onSubmit }: AddTemplateModalProps) {
   return (
     <Modal
       title={kind === 'work' ? 'Нова робота' : 'Новий матеріал'}
-      subtitle={
-        kind === 'work'
-          ? 'Шаблон зʼявиться в довіднику й у виборі під час створення кошторису. Ціна вказується за м².'
-          : 'Шаблон зʼявиться в довіднику й у виборі під час створення кошторису.'
-      }
+      subtitle="Шаблон зʼявиться в довіднику й у виборі під час створення кошторису."
       onClose={onClose}
     >
       <form className="form-stack" onSubmit={handleSubmit} noValidate>
@@ -85,10 +93,10 @@ function AddTemplateModal({ kind, onClose, onSubmit }: AddTemplateModalProps) {
           />
         </div>
 
-        <div className={kind === 'material' ? 'form-grid form-grid-template' : undefined}>
+        <div className="form-grid form-grid-template">
           <div className="field">
             <label htmlFor="new-template-price">
-              {kind === 'work' ? 'Ціна за м², €' : 'Ціна за одиницю, €'}
+              {kind === 'work' ? `Ціна за ${unit}, €` : 'Ціна за одиницю, €'}
             </label>
             <div className="input-affix">
               <input
@@ -108,23 +116,23 @@ function AddTemplateModal({ kind, onClose, onSubmit }: AddTemplateModalProps) {
             </div>
           </div>
 
-          {kind === 'material' && (
-            <div className="field">
-              <label htmlFor="new-template-unit">Одиниця</label>
-              <select
-                id="new-template-unit"
-                className="input select-input"
-                value={unit}
-                onChange={(event) => setUnit(event.target.value as MaterialUnit)}
-              >
-                {MATERIAL_UNITS.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
+          <div className="field">
+            <label htmlFor="new-template-unit">
+              {kind === 'work' ? 'Одиниця вимірювання' : 'Одиниця'}
+            </label>
+            <select
+              id="new-template-unit"
+              className="input select-input"
+              value={unit}
+              onChange={(event) => setUnit(event.target.value as WorkUnit | MaterialUnit)}
+            >
+              {unitOptions.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
         {error && (
@@ -166,9 +174,9 @@ export function DirectoryPage({
   const namedWorksCount = works.filter((item) => item.name.trim() !== '').length;
   const namedMaterialsCount = materials.filter((item) => item.name.trim() !== '').length;
 
-  const handleAddSubmit = (data: { name: string; price: string; unit: MaterialUnit }) => {
-    if (addKind === 'work') onAddWork(data.name, data.price);
-    else if (addKind === 'material') onAddMaterial(data.name, data.price, data.unit);
+  const handleAddSubmit = (data: { name: string; price: string; unit: WorkUnit | MaterialUnit }) => {
+    if (addKind === 'work') onAddWork(data.name, data.price, data.unit as WorkUnit);
+    else if (addKind === 'material') onAddMaterial(data.name, data.price, data.unit as MaterialUnit);
     setAddKind(null);
   };
 
@@ -211,7 +219,7 @@ export function DirectoryPage({
               <h2>
                 Роботи <span className="count-badge">{namedWorksCount}</span>
               </h2>
-              <p>Шаблони з ціною за квадратний метр.</p>
+              <p>Шаблони з ціною за одиницю: м², м.п., шт. тощо.</p>
             </div>
           </div>
 
@@ -220,6 +228,7 @@ export function DirectoryPage({
               <div className="tpl-head tpl-head-work" aria-hidden="true">
                 <span>Назва</span>
                 <span>Ціна</span>
+                <span>Од.</span>
                 <span />
               </div>
               {works.map((template, index) => (
@@ -249,8 +258,22 @@ export function DirectoryPage({
                       aria-label={`Ціна роботи ${template.name.trim() || index + 1}`}
                       autoComplete="off"
                     />
-                    <span className="input-affix-text">€/м²</span>
+                    <span className="input-affix-text">€</span>
                   </div>
+                  <select
+                    className="input select-input tpl-unit"
+                    value={template.unit}
+                    onChange={(event) =>
+                      onUpdateWork(template.id, { unit: event.target.value as WorkUnit })
+                    }
+                    aria-label={`Одиниця роботи ${template.name.trim() || index + 1}`}
+                  >
+                    {WORK_UNITS.map((unit) => (
+                      <option key={unit} value={unit}>
+                        {unit}
+                      </option>
+                    ))}
+                  </select>
                   <button
                     type="button"
                     className="icon-btn icon-btn-danger tpl-del"

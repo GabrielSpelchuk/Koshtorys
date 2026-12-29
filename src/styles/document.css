@@ -325,8 +325,14 @@
 }
 
 .doc-table-works .doc-c-qty {
-  width: 72px;
+  width: 60px;
   text-align: right;
+  white-space: nowrap;
+}
+
+.doc-table-works .doc-c-unit {
+  width: 46px;
+  color: #5b6770;
   white-space: nowrap;
 }
 

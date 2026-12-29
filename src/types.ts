@@ -1,13 +1,19 @@
+/** Одиниці вимірювання робіт: площа, погонні метри, штуки, точки, комплекти, години. */
+export const WORK_UNITS = ['м²', 'м.п.', 'шт.', 'точк.', 'компл.', 'год'] as const;
+export type WorkUnit = (typeof WORK_UNITS)[number];
+
 export const MATERIAL_UNITS = ['м²', 'шт.', 'міш.', 'кг', 'л', 'м.п.'] as const;
 export type MaterialUnit = (typeof MATERIAL_UNITS)[number];
 
 export interface WorkItem {
   id: string;
   name: string;
-  /** Ціна за м² у євро, як рядок, щоб зберігати те, що ввів користувач. */
+  /** Ціна за одиницю роботи в євро, як рядок, щоб зберігати те, що ввів користувач. */
   price: string;
-  /** Площа виконаних робіт у м². */
-  area: string;
+  /** Обсяг робіт в одиницях `unit` (площа, метри, штуки тощо). */
+  qty: string;
+  /** Одиниця вимірювання роботи. */
+  unit: WorkUnit;
 }
 
 export interface MaterialItem {
@@ -24,6 +30,7 @@ export interface WorkTemplate {
   id: string;
   name: string;
   price: string;
+  unit: WorkUnit;
 }
 
 export interface MaterialTemplate {
