@@ -1,0 +1,493 @@
+/* ---------- Сторінка перегляду й документ A4 ---------- */
+
+.preview-page {
+  min-height: 100vh;
+  background: #e9e5dd;
+}
+
+.preview-container {
+  max-width: 860px;
+  padding-top: 18px;
+  padding-bottom: 48px;
+  animation: pageIn 0.22s ease both;
+}
+
+.preview-subbar-inner {
+  gap: 12px;
+}
+
+.preview-back {
+  flex: none;
+}
+
+.preview-heading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  text-align: center;
+}
+
+.preview-heading strong {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.preview-title-short {
+  display: none;
+}
+
+.preview-heading span {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.preview-tips {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.preview-hint,
+.preview-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px 14px;
+  border-radius: 13px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.preview-hint {
+  border: 1px solid #e6ded0;
+  background: #fffdf8;
+  color: var(--ink-soft);
+}
+
+.preview-warning {
+  border: 1px solid #efd19c;
+  background: #fff4e3;
+  color: #7a4e0f;
+}
+
+.preview-hint svg,
+.preview-warning svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+}
+
+.preview-hint svg {
+  color: var(--accent-dark);
+}
+
+.preview-warning a {
+  font-weight: 800;
+  color: #71440a;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.preview-stage {
+  display: flex;
+  justify-content: center;
+}
+
+/* ---------- Документ ---------- */
+
+.doc {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 16mm 15mm 14mm;
+  border-radius: 3px;
+  background: #fff;
+  color: #17222a;
+  font-size: 13px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  box-shadow:
+    0 2px 4px rgba(20, 20, 20, 0.06),
+    0 24px 60px -24px rgba(20, 25, 30, 0.35);
+}
+
+.doc-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.doc-contractor {
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.doc-contractor-name {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #16242d;
+}
+
+.doc-contractor-contact {
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #5b6770;
+  overflow-wrap: anywhere;
+}
+
+.doc-contractor-placeholder {
+  font-style: italic;
+  color: #a3a8aa;
+}
+
+.doc-title {
+  flex: none;
+  text-align: right;
+}
+
+.doc-title-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #b27a22;
+}
+
+.doc-title-number {
+  margin-top: 2px;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #16242d;
+}
+
+.doc-title-date {
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #5b6770;
+}
+
+.doc-accent {
+  height: 4px;
+  margin: 14px 0 16px;
+  border-radius: 99px;
+  background: linear-gradient(
+    90deg,
+    #1f2d35 0%,
+    #1f2d35 62%,
+    #e4a13a 62%,
+    #e4a13a 100%
+  );
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.doc-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+  margin-bottom: 20px;
+}
+
+.doc-info-block {
+  padding: 9px 12px;
+  border: 1px solid #eeeae2;
+  border-radius: 7px;
+  background: #f8f6f2;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.doc-info-label {
+  margin-bottom: 3px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8a8377;
+}
+
+.doc-info-value {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #17222a;
+  overflow-wrap: anywhere;
+}
+
+.doc-info-extra {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: #5b6770;
+}
+
+.doc-section {
+  margin-bottom: 18px;
+}
+
+.doc-section-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 7px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  color: #16242d;
+}
+
+.doc-section-title span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: #f1eee8;
+  color: #6a7378;
+  font-size: 10px;
+  font-weight: 800;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.doc-table th {
+  padding: 7px 8px;
+  border-top: 1px solid #ddd6c9;
+  border-bottom: 1px solid #ddd6c9;
+  background: #f3f0ea;
+  color: #4d5860;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+  vertical-align: middle;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.doc-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid #ece8e0;
+  color: #1d2a32;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.doc-table tbody tr:nth-child(even) td {
+  background: #fbfaf8;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.doc-table tbody tr:last-child td {
+  border-bottom: 1px solid #ddd6c9;
+}
+
+.doc-table th.doc-c-index,
+.doc-table td.doc-c-index {
+  padding-right: 2px;
+  padding-left: 2px;
+  text-align: center;
+  color: #778187;
+}
+
+.doc-table .th-short {
+  display: none;
+}
+
+.doc-table-works th.doc-c-index,
+.doc-table-works td.doc-c-index {
+  width: 30px;
+}
+
+.doc-table-works .doc-c-qty {
+  width: 72px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.doc-table-works .doc-c-price {
+  width: 92px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.doc-table-works .doc-c-sum {
+  width: 88px;
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.doc-table-materials th.doc-c-index,
+.doc-table-materials td.doc-c-index {
+  width: 28px;
+}
+
+.doc-table-materials .doc-c-qty {
+  width: 60px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.doc-table-materials .doc-c-unit {
+  width: 46px;
+  color: #5b6770;
+  white-space: nowrap;
+}
+
+.doc-table-materials .doc-c-price {
+  width: 88px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.doc-table-materials .doc-c-sum {
+  width: 88px;
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.doc-empty {
+  margin-bottom: 18px;
+  padding: 18px;
+  border: 1px dashed #d8d2c6;
+  border-radius: 8px;
+  color: #6a7378;
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.doc-summary {
+  display: flex;
+  justify-content: flex-end;
+  margin: 4px 0 20px;
+}
+
+.doc-summary-box {
+  width: 300px;
+  max-width: 100%;
+}
+
+.doc-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 2px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #3b484f;
+}
+
+.doc-summary-row span:last-child {
+  font-weight: 700;
+  color: #17222a;
+  white-space: nowrap;
+}
+
+.doc-summary-grand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 9px;
+  padding: 11px 14px;
+  border-radius: 6px;
+  background: #1f2d35;
+  color: #fff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.doc-summary-grand span {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.doc-summary-grand strong {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #ffd58e;
+  white-space: nowrap;
+}
+
+.doc-notes {
+  margin-bottom: 22px;
+  padding: 11px 14px;
+  border-left: 3px solid #e4a13a;
+  border-radius: 0 6px 6px 0;
+  background: #faf8f4;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.doc-notes-title {
+  margin-bottom: 4px;
+}
+
+.doc-notes p {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #3b484f;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.doc-signatures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: 34px;
+  padding-top: 4px;
+}
+
+.doc-sign-label {
+  margin-bottom: 24px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7b858b;
+}
+
+.doc-sign-line {
+  height: 1px;
+  margin-bottom: 6px;
+  background: #aeb5b8;
+}
+
+.doc-sign-name {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #3b484f;
+  overflow-wrap: anywhere;
+}

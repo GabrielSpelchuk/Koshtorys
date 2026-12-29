@@ -1,0 +1,229 @@
+/* ---------- Довідник шаблонів ---------- */
+
+.directory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.directory-card {
+  padding: 22px 22px 20px;
+}
+
+.directory-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.directory-card-head h2 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.directory-card-head p {
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.tpl-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.tpl-head {
+  display: grid;
+  align-items: center;
+  gap: 8px;
+  padding: 0 0 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tpl-head-work,
+.tpl-row-work {
+  grid-template-columns: minmax(0, 1fr) 124px 38px;
+}
+
+.tpl-head-material,
+.tpl-row-material {
+  grid-template-columns: minmax(0, 1fr) 112px 84px 38px;
+}
+
+.tpl-row {
+  display: grid;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+}
+
+.tpl-row .input {
+  height: 42px;
+  padding: 0 10px;
+  border-radius: 11px;
+  font-size: 14px;
+}
+
+.tpl-row .input::placeholder {
+  font-weight: 500;
+}
+
+.tpl-row-work .tpl-price .input {
+  padding-right: 45px;
+}
+
+.tpl-row-work .tpl-price .input-affix-text {
+  right: 9px;
+  font-size: 11.5px;
+}
+
+.tpl-row-material .tpl-price .input {
+  padding-right: 26px;
+}
+
+.tpl-row-material .tpl-price .input-affix-text {
+  right: 9px;
+}
+
+.tpl-unit {
+  padding-left: 8px !important;
+  padding-right: 20px !important;
+  background-position: right 5px center !important;
+  font-size: 13px !important;
+}
+
+.tpl-del {
+  width: 36px;
+  height: 36px;
+  justify-self: end;
+}
+
+.directory-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 0 4px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.directory-note svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--accent-dark);
+}
+
+.form-grid-template {
+  grid-template-columns: minmax(0, 1fr) 112px;
+}
+
+@media (max-width: 980px) {
+  .directory-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 620px) {
+  .directory-card {
+    padding: 18px 16px 16px;
+  }
+
+  .directory-card-head {
+    margin-bottom: 14px;
+  }
+
+  .tpl-head {
+    display: none;
+  }
+
+  .tpl-list {
+    gap: 8px;
+  }
+
+  .tpl-row {
+    padding: 10px;
+    border: 1px solid #ece7dd;
+    border-radius: 13px;
+    background: var(--surface-soft);
+  }
+
+  .tpl-row .input {
+    font-size: 16px;
+  }
+
+  .tpl-unit {
+    font-size: 13.5px !important;
+  }
+
+  .tpl-row-work,
+  .tpl-row-material {
+    gap: 8px 6px;
+  }
+
+  .tpl-row-work {
+    grid-template-columns: minmax(0, 1fr) 36px;
+    grid-template-areas:
+      'name del'
+      'price price';
+  }
+
+  .tpl-row-work .tpl-name {
+    grid-area: name;
+  }
+
+  .tpl-row-work .tpl-price {
+    grid-area: price;
+  }
+
+  .tpl-row-work .tpl-del {
+    grid-area: del;
+    align-self: center;
+  }
+
+  .tpl-row-material {
+    grid-template-columns: minmax(0, 1fr) 86px 36px;
+    grid-template-areas:
+      'name name del'
+      'price unit del';
+  }
+
+  .tpl-row-material .tpl-name {
+    grid-area: name;
+  }
+
+  .tpl-row-material .tpl-price {
+    grid-area: price;
+  }
+
+  .tpl-row-material .tpl-unit {
+    grid-area: unit;
+  }
+
+  .tpl-row-material .tpl-del {
+    grid-area: del;
+    align-self: center;
+  }
+
+  .directory-note {
+    margin-top: 16px;
+    padding: 0 2px;
+    font-size: 12.5px;
+  }
+}

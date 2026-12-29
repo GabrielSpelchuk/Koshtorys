@@ -1,0 +1,377 @@
+/* ---------- Адаптивний перегляд документа на екрані ---------- */
+
+@media screen and (max-width: 860px) {
+  .preview-stage {
+    display: block;
+  }
+
+  .doc {
+    width: 100%;
+    min-height: 0;
+    padding: 26px 22px;
+    border-radius: 10px;
+    font-size: 12.5px;
+  }
+
+  .doc-header {
+    gap: 14px;
+  }
+
+  .doc-info {
+    gap: 10px 14px;
+    margin-bottom: 16px;
+  }
+
+  .doc-summary-box {
+    max-width: 100%;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .preview-container {
+    padding-top: 12px;
+    padding-bottom: 32px;
+  }
+
+  .preview-subbar-inner {
+    gap: 8px;
+  }
+
+  .preview-heading span {
+    display: none;
+  }
+
+  .preview-heading strong {
+    font-size: 14px;
+  }
+
+  .preview-title-long {
+    display: none;
+  }
+
+  .preview-title-short {
+    display: inline;
+  }
+
+  .preview-back {
+    padding: 8px 9px;
+    font-size: 13px;
+  }
+
+  .preview-subbar-inner .btn-primary {
+    padding: 8px 11px;
+    font-size: 13px;
+  }
+
+  .preview-hint,
+  .preview-warning {
+    padding: 10px 12px;
+    font-size: 12.5px;
+  }
+
+  .doc {
+    padding: 20px 15px 22px;
+  }
+
+  .doc-header {
+    gap: 10px;
+  }
+
+  .doc-contractor-name {
+    font-size: 14.5px;
+  }
+
+  .doc-contractor-contact {
+    font-size: 11px;
+  }
+
+  .doc-title-kicker {
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+  }
+
+  .doc-title-number {
+    font-size: 18px;
+  }
+
+  .doc-title-date {
+    font-size: 11px;
+  }
+
+  .doc-accent {
+    margin: 12px 0 14px;
+  }
+
+  .doc-info {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .doc-info-block {
+    padding: 8px 10px;
+  }
+
+  .doc-info-value {
+    font-size: 12.5px;
+  }
+
+  .doc-section {
+    margin-bottom: 15px;
+  }
+
+  .doc-table {
+    font-size: 10.5px;
+    line-height: 1.38;
+  }
+
+  .doc-table th {
+    padding: 6px 4px;
+    font-size: 8.5px;
+    letter-spacing: 0.015em;
+  }
+
+  .doc-table td {
+    padding: 6px 4px;
+  }
+
+  .doc-table th.doc-c-index,
+  .doc-table td.doc-c-index {
+    padding-right: 1px;
+    padding-left: 1px;
+  }
+
+  .doc-table .th-wide {
+    display: none;
+  }
+
+  .doc-table .th-short {
+    display: inline;
+  }
+
+  .doc-table-works th.doc-c-index,
+  .doc-table-works td.doc-c-index {
+    width: 19px;
+  }
+
+  .doc-table-works .doc-c-qty {
+    width: 46px;
+  }
+
+  .doc-table-works .doc-c-price {
+    width: 54px;
+  }
+
+  .doc-table-works .doc-c-sum {
+    width: 60px;
+  }
+
+  .doc-table-materials th.doc-c-index,
+  .doc-table-materials td.doc-c-index {
+    width: 19px;
+  }
+
+  .doc-table-materials .doc-c-qty {
+    width: 38px;
+  }
+
+  .doc-table-materials .doc-c-unit {
+    width: 33px;
+  }
+
+  .doc-table-materials .doc-c-price {
+    width: 50px;
+  }
+
+  .doc-table-materials .doc-c-sum {
+    width: 60px;
+  }
+
+  .doc-summary {
+    margin-bottom: 16px;
+  }
+
+  .doc-summary-box {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .doc-summary-row {
+    font-size: 11.5px;
+  }
+
+  .doc-summary-grand {
+    padding: 10px 12px;
+  }
+
+  .doc-summary-grand span {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+
+  .doc-summary-grand strong {
+    font-size: 17px;
+  }
+
+  .doc-notes {
+    padding: 9px 11px;
+  }
+
+  .doc-notes p {
+    font-size: 11.5px;
+  }
+
+  .doc-signatures {
+    gap: 22px;
+    margin-top: 28px;
+  }
+
+  .doc-sign-label {
+    margin-bottom: 20px;
+    font-size: 9px;
+  }
+
+  .doc-sign-name {
+    font-size: 10.5px;
+  }
+}
+
+/* ---------- Друк на A4 / збереження в PDF ---------- */
+
+@page {
+  size: A4;
+  margin: 15mm 15mm 14mm;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+    background: #fff !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  #root {
+    min-height: 0;
+  }
+
+  .preview-page {
+    min-height: 0;
+    background: #fff !important;
+  }
+
+  .preview-container {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    animation: none;
+  }
+
+  .preview-stage {
+    display: block;
+  }
+
+  .doc {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+    animation: none;
+  }
+
+  .doc-header,
+  .doc-info,
+  .doc-summary,
+  .doc-notes,
+  .doc-signatures,
+  .doc-empty {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .doc-section-title {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .doc-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .doc-table thead {
+    display: table-header-group;
+  }
+
+  .doc-table tbody tr:last-child td {
+    border-bottom: 1px solid #ddd6c9;
+  }
+
+  .doc-signatures {
+    margin-top: 30px;
+  }
+}
+
+/* Дуже вузькі телефони: трохи звужуємо числові колонки, щоб назвам лишалося більше місця */
+
+@media screen and (max-width: 380px) {
+  .doc {
+    padding: 18px 12px 20px;
+  }
+
+  .doc-table th {
+    letter-spacing: 0;
+  }
+
+  .doc-table-works th.doc-c-index,
+  .doc-table-works td.doc-c-index {
+    width: 16px;
+  }
+
+  .doc-table-works .doc-c-qty {
+    width: 42px;
+  }
+
+  .doc-table-works .doc-c-price {
+    width: 48px;
+  }
+
+  .doc-table-works .doc-c-sum {
+    width: 54px;
+  }
+
+  .doc-table-materials th.doc-c-index,
+  .doc-table-materials td.doc-c-index {
+    width: 16px;
+  }
+
+  .doc-table-materials .doc-c-qty {
+    width: 36px;
+  }
+
+  .doc-table-materials .doc-c-unit {
+    width: 28px;
+  }
+
+  .doc-table-materials .doc-c-price {
+    width: 46px;
+  }
+
+  .doc-table-materials .doc-c-sum {
+    width: 52px;
+  }
+}

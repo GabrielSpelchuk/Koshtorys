@@ -1,0 +1,10 @@
+@import './styles/base.css';
+@import './styles/shell.css';
+@import './styles/editor.css';
+@import './styles/items.css';
+@import './styles/overlays.css';
+@import './styles/directory.css';
+@import './styles/settings.css';
+@import './styles/sync.css';
+@import './styles/document.css';
+@import './styles/print.css';

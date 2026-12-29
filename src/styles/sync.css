@@ -1,0 +1,316 @@
+/* ---------- Синхронізація ---------- */
+
+.sync-card {
+  grid-column: 1 / -1;
+}
+
+.sync-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 760px;
+}
+
+.sync-form .form-grid {
+  gap: 12px 14px;
+}
+
+.sync-form > .btn {
+  align-self: flex-start;
+}
+
+.sync-server-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.sync-server-line strong {
+  color: var(--ink);
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-dark);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  color: var(--ink);
+}
+
+.sync-form .inline-alert {
+  margin-bottom: 0;
+}
+
+.sync-help {
+  max-width: 760px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  background: var(--surface-soft);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.sync-help summary {
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.sync-help ol {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding-left: 20px;
+}
+
+.sync-help code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(29, 42, 50, 0.08);
+  font-size: 12px;
+}
+
+.sync-card > .settings-note {
+  margin-top: 12px;
+  max-width: 760px;
+}
+
+.sync-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 760px;
+  padding: 13px 15px;
+  border: 1px solid var(--border-soft);
+  border-radius: 15px;
+  background: var(--surface-soft);
+}
+
+.sync-status-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: #e7edf0;
+  color: #2a4351;
+}
+
+.sync-status-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.sync-status-synced {
+  border-color: #d5ebdf;
+  background: #f0f8f4;
+}
+
+.sync-status-synced .sync-status-icon {
+  background: #dff1e7;
+  color: var(--green);
+}
+
+.sync-status-syncing {
+  border-color: #f0e2c8;
+  background: #fffaf1;
+}
+
+.sync-status-syncing .sync-status-icon,
+.sync-status-pending .sync-status-icon {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+.sync-status-offline .sync-status-icon {
+  background: #eceff1;
+  color: var(--muted);
+}
+
+.sync-status-error {
+  border-color: #f1d2cd;
+  background: #fbece9;
+}
+
+.sync-status-error .sync-status-icon {
+  background: #f6d9d4;
+  color: #a33b31;
+}
+
+.sync-status-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sync-status-text strong {
+  font-size: 14.5px;
+  font-weight: 800;
+}
+
+.sync-status-synced .sync-status-text strong {
+  color: var(--green);
+}
+
+.sync-status-error .sync-status-text strong {
+  color: #a33b31;
+}
+
+.sync-status-text span {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.sync-account {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 14px 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.sync-account strong {
+  color: var(--ink);
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.sync-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.sync-spin {
+  animation: syncSpin 1s linear infinite;
+}
+
+@keyframes syncSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Індикатор синхронізації у верхній панелі */
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.sync-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.sync-chip:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-soft);
+}
+
+.sync-chip-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted-light);
+}
+
+.sync-chip-synced .sync-chip-dot {
+  background: #2f8f63;
+}
+
+.sync-chip-syncing .sync-chip-dot {
+  background: var(--accent);
+  animation: syncPulse 1s ease-in-out infinite;
+}
+
+.sync-chip-pending .sync-chip-dot {
+  background: var(--accent);
+}
+
+.sync-chip-offline .sync-chip-dot {
+  background: var(--muted-light);
+}
+
+.sync-chip-error .sync-chip-dot {
+  background: var(--danger);
+}
+
+.sync-chip-label {
+  display: none;
+}
+
+@keyframes syncPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (min-width: 1120px) {
+  .sync-chip-label {
+    display: inline;
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar-actions {
+    gap: 8px;
+  }
+
+  .sync-chip {
+    padding: 8px;
+  }
+
+  .sync-form > .btn {
+    align-self: stretch;
+  }
+
+  .sync-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
